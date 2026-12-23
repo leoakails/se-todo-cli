@@ -41,16 +41,21 @@ python -m pytest
 
 ```text
 se-todo-cli/
-├── .github/workflows/       # GitHub Actions 自動化測試設定（Issue #4 新增）
+├── .github/workflows/ci.yml # GitHub Actions 自動化測試工作流程
 ├── docs/
-│   └── requirements.md      # 需求清單與驗收條件
+│   ├── requirements.md      # 需求清單與驗收條件
+│   ├── ai_collaboration_log.md # AI 協作提示詞與 PR 審查取捨紀錄
+│   └── evidence_index.md    # Issue / PR / CI / 官方文件證據索引
 ├── src/todo_cli/
 │   ├── models.py            # TodoItem 資料模型與領域例外
 │   ├── storage.py           # JsonTodoStorage（JSON 檔案讀寫與損毀檢查）
 │   ├── service.py           # TodoService（新增、查看、完成、刪除核心邏輯）
 │   ├── cli.py               # argparse 命令列介面
 │   └── __main__.py          # python -m todo_cli 入口
-├── tests/                   # pytest 測試套件（Issue #4 新增）
+├── tests/
+│   ├── test_storage.py      # 儲存層單元測試（5 個）
+│   ├── test_service.py      # 業務邏輯單元測試（10 個）
+│   └── test_cli.py          # CLI 端對端整合測試（5 個）
 ├── todo.py                  # 命令列快速啟動入口
 ├── pyproject.toml           # 專案與 pytest 設定
 └── requirements-dev.txt     # 開發測試相依套件
@@ -59,6 +64,6 @@ se-todo-cli/
 ## 開發流程與 Issue 進度
 - [x] Issue #1：建立 JSON 資料儲存模組與待辦資料模型（PR #6）
 - [x] Issue #2：實作待辦事項核心功能（新增、查看、完成、刪除）（PR #7）
-- [x] Issue #3：建立命令列介面（CLI）與操作說明
-- [ ] Issue #4：撰寫 `pytest` 測試套件並建立 GitHub Actions 自動化測試
-- [ ] Issue #5：驗證 CI 自動測試偵測缺陷（取消空白檢查並修正）
+- [x] Issue #3：建立命令列介面（CLI）與操作說明（PR #8）
+- [x] Issue #4：撰寫 `pytest` 測試套件並建立 GitHub Actions 自動化測試（PR #9）
+- [x] Issue #5：驗證 CI 自動測試偵測缺陷（取消空白檢查並修正）（PR #10）
