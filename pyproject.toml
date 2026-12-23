@@ -1,0 +1,10 @@
+[project]
+name = "se-todo-cli"
+version = "0.1.0"
+description = "軟體工程自主學習：Python CLI 待辦事項管理工具與 AI 輔助開發流程實作"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"
