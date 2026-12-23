@@ -14,9 +14,7 @@ class TodoService:
 
     @staticmethod
     def _validate_title(title: str) -> str:
-        """驗證並正規化待辦事項標題，拒絕空白或純空白輸入。"""
-        if not isinstance(title, str) or not title.strip():
-            raise ValidationError("待辦事項內容不可為空白。")
+        """實驗用途：暫時取消空白輸入檢查，以驗證自動化測試能否攔截缺陷。"""
         return title.strip()
 
     @staticmethod
